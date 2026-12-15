@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>最新消息 | 騋日本 RideJapan</title>
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/news.css">
+  <meta name="description" content="騋日本 RideJapan：最新消息、新車入庫、九州騎乘攻略與營業公告。">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <site-header active="news.html"></site-header>
+
+    <!-- 最新消息內容 -->
+    <main>
+      <section class="section news-page-section">
+        <div class="container">
+          <div class="news-page-top">
+            <div class="news-page-heading">
+              <h2>最新消息</h2>
+              <p>掌握騋日本新車入庫、九州騎乘攻略與最新營業公告</p>
+            </div>
+          </div>
+
+          <!-- 日期排序 + 分類篩選 -->
+          <div class="news-filter-tabs" role="tablist" aria-label="消息排序與分類">
+            <button
+              type="button"
+              class="news-sort-btn"
+              @click="toggleDateSort"
+              :aria-label="'依日期排序：目前' + (dateSortOrder === 'desc' ? '由新到舊' : '由舊到新')"
+            >
+              <span>日期排序</span>
+              <span class="news-sort-arrows" aria-hidden="true">
+                <span :class="{ on: dateSortOrder === 'asc' }">↑</span>
+                <span :class="{ on: dateSortOrder === 'desc' }">↓</span>
+              </span>
+            </button>
+
+            <button
+              v-for="tag in tags"
+              :key="tag"
+              type="button"
+              class="news-filter-tab"
+              :class="{ active: selectedTag === tag }"
+              @click="selectedTag = tag"
+            >{{ tag }}</button>
+          </div>
+
+          <!-- 左右雙欄字卡（無封面圖預覽） -->
+          <div class="news-card-grid">
+            <article
+              v-for="article in filteredArticles"
+              :key="article.id"
+              class="news-card"
+              tabindex="0"
+              role="button"
+              @click="openArticle(article)"
+              @keydown.enter.prevent="openArticle(article)"
+            >
+              <div class="news-card-body">
+                <div class="news-card-meta">
+                  <span class="news-card-tag">{{ article.tag }}</span>
+                  <span class="news-card-date">{{ article.date }}</span>
+                </div>
+                <h3 class="news-card-title">{{ article.title }}</h3>
+                <p class="news-card-summary">{{ article.summary }}</p>
+                <span class="news-card-more">閱讀全文 →</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 完整文章彈窗 -->
+    <div
+      class="modal-backdrop news-modal-backdrop"
+      v-if="activeArticle"
+      @click.self="closeArticle"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="activeArticle.title"
+    >
+      <article class="news-modal-card">
+        <button type="button" class="news-modal-close" @click="closeArticle" aria-label="關閉文章">✕</button>
+
+        <div class="news-modal-meta">
+          <span class="news-modal-tag">{{ activeArticle.tag }}</span>
+          <span class="news-modal-date">{{ activeArticle.date }}</span>
+        </div>
+
+        <h2 class="news-modal-title">{{ activeArticle.title }}</h2>
+
+        <div class="news-modal-cover" v-if="activeArticle.image">
+          <img :src="activeArticle.image" :alt="activeArticle.title">
+        </div>
+
+        <div class="news-modal-content">
+          <p v-for="(para, idx) in activeArticle.paragraphs" :key="idx">{{ para }}</p>
+        </div>
+
+        <div class="news-modal-highlights" v-if="activeArticle.highlights && activeArticle.highlights.length">
+          <h4>重點資訊</h4>
+          <ul>
+            <li v-for="(h, idx) in activeArticle.highlights" :key="idx">{{ h }}</li>
+          </ul>
+        </div>
+
+        <div class="news-modal-footer">
+          <div class="news-modal-nav">
+            <button type="button" class="btn btn-outline" :disabled="!hasPrev" @click="goPrevArticle">← 上一篇</button>
+            <button type="button" class="btn btn-outline" :disabled="!hasNext" @click="goNextArticle">下一篇 →</button>
+          </div>
+          <button type="button" class="btn btn-primary" @click="closeArticle">關閉文章</button>
+        </div>
+      </article>
+    </div>
+
+    <site-footer></site-footer>
+    <site-overlays></site-overlays>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/news.js"></script>
+</body>
+</html>

@@ -1,0 +1,634 @@
+/* 車種一覽頁面專屬樣式（全頁元件隨螢幕比例流體縮放） */
+.fleet-section {
+  padding-top: clamp(24px, 3vw, 44px);
+}
+
+/* ---------- 1. 日期與時間搜尋條 ---------- */
+.fleet-search-panel {
+  background-color: #1a1e27;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: clamp(10px, 1.2vw, 14px);
+  padding: clamp(16px, 2vw, 24px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+  margin-bottom: clamp(20px, 2.5vw, 32px);
+}
+
+.fleet-search-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: clamp(12px, 1.5vw, 18px);
+  align-items: end;
+}
+
+.fs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fs-field label {
+  font-size: clamp(0.78rem, 0.9vw, 0.88rem);
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+/* 觸發按鈕（與首頁同步，點擊叫出航空公司風格行事曆彈窗） */
+.fs-picker-trigger {
+  width: 100%;
+  height: clamp(38px, 3.6vw, 46px);
+  padding: 0 clamp(10px, 1vw, 14px);
+  background-color: #0f1115;
+  border: 1px solid #2d3340;
+  color: #f3f4f6;
+  border-radius: 8px;
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.fs-picker-trigger:hover,
+.fs-picker-trigger:focus {
+  outline: none;
+  border-color: #ef4444;
+}
+
+.fs-trigger-date {
+  flex: 1;
+  text-align: left;
+}
+
+.fs-trigger-divider {
+  width: 1px;
+  height: 18px;
+  background: #2d3340;
+}
+
+.fs-trigger-time {
+  width: clamp(48px, 5vw, 60px);
+  text-align: center;
+}
+
+.fs-trigger-date.is-placeholder,
+.fs-trigger-time.is-placeholder {
+  color: #6b7280;
+}
+
+.fs-clear-btn {
+  height: clamp(38px, 3.6vw, 46px);
+  padding: 0 clamp(14px, 1.8vw, 24px);
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  white-space: nowrap;
+}
+
+.fs-warning {
+  margin-top: clamp(12px, 1.4vw, 16px);
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* 下方寬度 1/3 的篩選按鈕 */
+.fs-filter-action {
+  margin-top: clamp(14px, 1.6vw, 20px);
+  display: flex;
+  justify-content: center;
+}
+
+.fs-filter-btn {
+  width: 33.333%;
+  min-width: 140px;
+  height: clamp(40px, 3.6vw, 46px);
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+/* ---------- 2. 品牌多選圖片篩選區（縮小 50%，整合於上方篩選面板內） ---------- */
+.brand-grid {
+  margin-top: clamp(16px, 2vw, 24px);
+  padding-top: clamp(16px, 2vw, 22px);
+  border-top: 1px solid #2d3340;
+  display: grid;
+  grid-template-columns: repeat(4, clamp(95px, 11vw, 135px));
+  justify-content: center;
+  gap: clamp(10px, 1.4vw, 18px);
+}
+
+.brand-card {
+  position: relative;
+  /* 高度為原本 16:9 的 0.8 倍（20:9） */
+  aspect-ratio: 20 / 9;
+  background-color: #6b7280;
+  border: 2px solid #000000;
+  border-radius: clamp(6px, 0.8vw, 10px);
+  padding: clamp(3px, 0.45vw, 6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  color: #f3f4f6;
+  /* 框框由黑變紅 0.2 秒 + 飄浮與陰影過渡 */
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand-card:hover {
+  transform: translate(-5px, -5px);
+  border-color: #ef4444;
+  /* 右下方陰影顏色（之後可直接改 rgba 調整顏色） */
+  box-shadow: 8px 8px 16px rgba(239, 68, 68, 0.35);
+}
+
+/* 點選後即使滑鼠離開仍維持紅框 */
+.brand-card.is-selected {
+  border-color: #ef4444;
+}
+
+.brand-placeholder-text {
+  font-size: clamp(0.62rem, 0.72vw, 0.75rem);
+  font-weight: 600;
+  color: #e5e7eb;
+  line-height: 1.2;
+}
+
+.brand-name-tag {
+  font-size: clamp(0.58rem, 0.68vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #111827;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+/* ---------- 3. 排序功能列（等級、排氣量、年份，占滿一整排） ---------- */
+.fleet-sort-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: clamp(8px, 1.2vw, 14px);
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+
+.fleet-sort-btn {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 0.8vw, 10px);
+  height: clamp(42px, 4.2vw, 56px);
+  padding: 0 clamp(8px, 1.4vw, 20px);
+  background: #1a1e27;
+  border: 1px solid #2d3340;
+  border-radius: clamp(6px, 0.8vw, 10px);
+  color: #e5e7eb;
+  font-size: clamp(1.05rem, 1.5vw, 1.42rem);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.fleet-sort-btn:hover {
+  border-color: rgba(239, 68, 68, 0.65);
+  color: #ffffff;
+}
+
+.fleet-sort-btn.active {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.16);
+  color: #ffffff;
+}
+
+.sort-arrow-icon {
+  width: clamp(18px, 1.8vw, 24px);
+  height: clamp(18px, 1.8vw, 24px);
+  flex-shrink: 0;
+  color: #6b7280;
+  /* 預設朝下（由大到小），切換由小到大時順滑旋轉朝上 */
+  transform: rotate(90deg);
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.sort-arrow-icon.is-active {
+  color: #ef4444;
+}
+
+.sort-arrow-icon.is-up {
+  transform: rotate(-90deg);
+}
+
+/* ---------- 4. 橫排車輛列表（16:9 輪播圖 + 流體比例） ---------- */
+.fleet-empty {
+  text-align: center;
+  padding: clamp(32px, 5vw, 56px) 16px;
+  color: #9ca3af;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  background: #1e222b;
+  border: 1px solid #2d3340;
+  border-radius: 12px;
+}
+
+.bike-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+.bike-row {
+  display: grid;
+  grid-template-columns: clamp(220px, 28%, 360px) 1fr clamp(180px, 21%, 250px);
+  align-items: stretch;
+  background: #1e222b;
+  border: 1px solid #2d3340;
+  border-radius: clamp(10px, 1vw, 12px);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bike-row:hover {
+  border-color: rgba(239, 68, 68, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* 左側 16:9 輪播圖 */
+.bike-row-carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  align-self: center;
+  background: #0f1115;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.bike-row-carousel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.bike-row-carousel:hover img {
+  transform: scale(1.03);
+}
+
+.card-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(26px, 2.4vw, 34px);
+  height: clamp(32px, 3.2vw, 44px);
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  border: none;
+  font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.card-carousel-arrow:hover {
+  background: rgba(239, 68, 68, 0.85);
+}
+
+.card-carousel-arrow.prev { left: 0; border-radius: 0 6px 6px 0; }
+.card-carousel-arrow.next { right: 0; border-radius: 6px 0 0 6px; }
+
+.card-carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.card-carousel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.card-carousel-dot.active {
+  background: #ef4444;
+  transform: scale(1.2);
+}
+
+/* 中間資訊 */
+.bike-row-main {
+  padding: clamp(14px, 1.8vw, 22px) clamp(16px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(12px, 1.4vw, 18px);
+  min-width: 0;
+}
+
+.bike-row-name {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.25vw, 2.1rem);
+  line-height: 1.2;
+  color: #f3f4f6;
+}
+
+.bike-row-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 1.2vw, 16px);
+  padding-top: clamp(12px, 1.4vw, 16px);
+  border-top: 1px solid #2d3340;
+}
+
+.bike-row-specs .spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bike-row-specs .spec-item span {
+  font-size: clamp(0.94rem, 1.1vw, 1.04rem);
+  color: #9ca3af;
+}
+
+.bike-row-specs .spec-item strong {
+  font-size: clamp(1.14rem, 1.36vw, 1.3rem);
+  color: #f3f4f6;
+}
+
+/* 右側價格與預約按鈕 */
+.bike-row-action {
+  padding: clamp(14px, 1.8vw, 22px) clamp(14px, 2vw, 24px);
+  border-left: 1px solid #2d3340;
+  background: rgba(15, 17, 21, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(10px, 1.2vw, 14px);
+}
+
+.bike-row-price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bike-row-price .price-label {
+  font-size: clamp(0.72rem, 0.85vw, 0.8rem);
+  color: #9ca3af;
+}
+
+.bike-row-price .price-amount {
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  font-weight: 800;
+  color: #f3f4f6;
+  line-height: 1.2;
+}
+
+.bike-row-price .price-sub {
+  font-size: clamp(0.76rem, 0.9vw, 0.85rem);
+  color: #9ca3af;
+}
+
+.bike-row-btn {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(0.84rem, 0.95vw, 0.95rem);
+  padding: clamp(9px, 1vw, 11px) 12px;
+}
+
+/* ---------- 4. 圖片燈箱視窗（約螢幕 55%，左右按鍵高度填滿） ---------- */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 20px;
+}
+
+.lightbox-box {
+  position: relative;
+  width: 55vw;
+  min-width: min(320px, 92vw);
+  aspect-ratio: 16 / 9;
+  max-height: 82vh;
+  background: #6b7280;
+  border: 1px solid #4b5563;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-placeholder {
+  text-align: center;
+  padding: 24px 72px;
+  color: #f3f4f6;
+}
+
+.lightbox-placeholder-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-weight: 700;
+}
+
+.lightbox-placeholder-sub {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  color: #e5e7eb;
+}
+
+/* 右上角關閉 X */
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: clamp(32px, 3vw, 40px);
+  height: clamp(32px, 3vw, 40px);
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(239, 68, 68, 0.9);
+}
+
+/* 左右按鍵：上下高度填滿 */
+.lightbox-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: clamp(40px, 5vw, 68px);
+  z-index: 2;
+  border: none;
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.lightbox-arrow:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.lightbox-arrow.prev { left: 0; }
+.lightbox-arrow.next { right: 0; }
+
+/* ---------- 5. 日期／時間警告彈窗 ---------- */
+.warning-modal-card {
+  max-width: 400px;
+  text-align: center;
+}
+
+.warning-modal-title {
+  margin: 0 0 12px;
+  color: #f87171;
+  font-size: 1.25rem;
+}
+
+.warning-modal-msg {
+  margin: 0 0 20px;
+  color: #f3f4f6;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* 一周內預約警告彈窗內的官方 LINE 框框 */
+.warning-line-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 auto 22px;
+}
+
+.warning-line-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  margin-bottom: 6px;
+}
+
+.warning-line-box {
+  margin: 0;
+}
+
+/* ---------- 響應式斷點 ---------- */
+@media (max-width: 960px) {
+  .fleet-search-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fs-clear-wrap {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .bike-row {
+    grid-template-columns: clamp(200px, 36%, 300px) 1fr;
+  }
+  .bike-row-action {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid #2d3340;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bike-row-btn {
+    width: auto;
+    min-width: 170px;
+  }
+  .lightbox-box {
+    width: 82vw;
+  }
+}
+
+@media (max-width: 640px) {
+  .fleet-sort-bar {
+    gap: 6px;
+  }
+  .fleet-sort-btn {
+    height: 40px;
+    padding: 0 6px;
+    font-size: 0.95rem;
+    gap: 4px;
+  }
+  .sort-arrow-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .fleet-search-row {
+    grid-template-columns: 1fr;
+  }
+  .fs-clear-btn {
+    width: 100%;
+  }
+  .fs-filter-btn {
+    width: 60%;
+  }
+  .brand-grid {
+    grid-template-columns: repeat(2, clamp(100px, 38vw, 140px));
+  }
+  .bike-row {
+    grid-template-columns: 1fr;
+  }
+  .bike-row-action {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bike-row-btn {
+    width: 100%;
+  }
+  .lightbox-box {
+    width: 92vw;
+  }
+}

@@ -1,0 +1,1116 @@
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+  background-color: #0f1115;
+  color: #f3f4f6;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.logo-accent,
+.text-accent {
+  color: #ef4444;
+}
+
+/* 導覽列 */
+.navbar {
+  background-color: rgba(15, 17, 21, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #2d3340;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+  gap: 16px;
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.navbar .logo img {
+  height: 44px;
+  width: auto;
+  display: block;
+  mix-blend-mode: lighten;
+}
+
+.navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar .nav-links a {
+  color: rgba(243, 244, 246, 0.45);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: transparent;
+  white-space: nowrap;
+  transition: background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.navbar .nav-links a:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.navbar .nav-links a.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 -2px 0 #ef4444;
+  font-weight: 700;
+}
+
+.navbar .nav-links a.active:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.navbar .nav-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 按鈕與標籤元件 */
+.btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #dc2626;
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #2d3340;
+  color: #f3f4f6;
+}
+
+.btn-outline:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 1.05rem;
+}
+
+.btn-block {
+  width: 100%;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: clamp(0.75rem, 1.1vw, 0.85rem);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* 通用區塊 */
+.section {
+  padding: 80px 0;
+  scroll-margin-top: 72px;
+}
+
+.section.bg-dark-alt {
+  background-color: #161920;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.section-header p {
+  color: #9ca3af;
+}
+
+.section-footer-action {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* 車款卡片（首頁與車種一覽共用） */
+.bike-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.bike-grid .bike-card {
+  background: #1e222b;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2d3340;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.bike-grid .bike-card:hover {
+  transform: translateY(-4px);
+  border-color: #4b5563;
+}
+
+.bike-grid .bike-card .bike-img-wrapper {
+  position: relative;
+  height: 210px;
+}
+
+.bike-grid .bike-card .bike-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bike-grid .bike-card .bike-info {
+  padding: 20px;
+}
+
+.bike-grid .bike-card .bike-info .bike-meta {
+  color: #ef4444;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.bike-grid .bike-card .bike-info h3 {
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+}
+
+.bike-grid .bike-card .bike-info .price-box {
+  background: #0f1115;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bike-grid .bike-card .bike-info .price-box .price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+/* 尚未製作分頁提示 */
+.pending-section {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+}
+
+.pending-box {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+  background: #1e222b;
+  border: 1px solid #2d3340;
+  border-radius: 12px;
+  padding: 48px 32px;
+}
+
+.pending-box h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.pending-box p {
+  color: #9ca3af;
+  margin-bottom: 24px;
+}
+
+/* 彈窗 Modal（首頁與車種一覽共用） */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-backdrop .modal-card {
+  background: #1e222b;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px;
+  padding: 28px;
+  position: relative;
+  border: 1px solid #2d3340;
+}
+
+.modal-backdrop .modal-card .modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.modal-backdrop .modal-card .modal-subtitle {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.modal-backdrop .modal-card .modal-tabs {
+  display: flex;
+  border-bottom: 1px solid #2d3340;
+  margin-bottom: 20px;
+}
+
+.modal-backdrop .modal-card .modal-tabs button {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+}
+
+.modal-backdrop .modal-card .modal-tabs button.active {
+  color: #ef4444;
+  border-bottom-color: #ef4444;
+}
+
+.modal-backdrop .modal-card .form-group {
+  margin-bottom: 16px;
+}
+
+.modal-backdrop .modal-card .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.modal-backdrop .modal-card .form-group input,
+.modal-backdrop .modal-card .form-group select {
+  width: 100%;
+  padding: 10px;
+  background: #0f1115;
+  border: 1px solid #2d3340;
+  color: #f3f4f6;
+  border-radius: 6px;
+}
+
+.modal-backdrop .modal-card .total-price {
+  background: #0f1115;
+  padding: 14px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.modal-backdrop .modal-card .total-price span {
+  color: #ef4444;
+  font-size: 1.4rem;
+}
+
+.modal-backdrop .modal-card .share-info {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* 頁尾 (Footer) */
+.footer {
+  background-color: #0b0d11;
+  border-top: 1px solid #2d3340;
+  padding: 56px 0 32px;
+  color: #9ca3af;
+}
+
+.footer-qr-section {
+  padding-bottom: 44px;
+  margin-bottom: 44px;
+  border-bottom: 1px solid #1f2430;
+}
+
+.footer-qr-columns {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(28px, 5vw, 72px);
+  flex-wrap: wrap;
+}
+
+.footer-qr-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-qr-community {
+  padding-left: clamp(24px, 4vw, 56px);
+  border-left: 1px solid #2d3340;
+}
+
+.footer-qr-title {
+  color: #f3f4f6;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 18px;
+  text-align: left;
+}
+
+.social-qr-grid {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: clamp(16px, 3vw, 36px);
+  flex-wrap: wrap;
+}
+
+.social-qr-box {
+  width: clamp(104px, 11vw, 152px);
+  height: clamp(104px, 11vw, 152px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 0;
+  color: #ffffff;
+  text-decoration: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.social-qr-box:hover {
+  opacity: 0.88;
+  transform: translateY(-3px);
+}
+
+.social-qr-box .qr-label {
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.social-qr-box .qr-sub {
+  font-size: clamp(0.75rem, 0.95vw, 0.85rem);
+  opacity: 0.9;
+}
+
+.social-qr-box.social-ig { background-color: #e1306c; }
+.social-qr-box.social-fb { background-color: #1877f2; }
+.social-qr-box.social-yt { background-color: #ff0000; }
+.social-qr-box.social-line { background-color: #06c755; }
+.social-qr-box.social-line-community {
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+.social-qr-box.social-line-community img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.social-qr-box.social-hidden { display: none; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1.6fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #1f2430;
+}
+
+.footer-logo {
+  height: 44px;
+  width: auto;
+  margin-bottom: 16px;
+  display: block;
+  mix-blend-mode: lighten;
+}
+
+.footer-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.footer-col h4 {
+  color: #f3f4f6;
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.company-name {
+  color: #ef4444;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.footer-list,
+.footer-contact {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.footer-list a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-list a:hover {
+  color: #ef4444;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 24px;
+  font-size: 0.85rem;
+}
+
+/* 固定懸浮於畫面右下角的「回到頂部」按鈕 */
+.floating-back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  background-color: #ef4444;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.floating-back-to-top:hover {
+  background-color: #dc2626;
+  transform: translateY(-3px);
+}
+
+/* 共用響應式斷點 */
+@media (max-width: 1080px) {
+  .navbar .nav-links {
+    display: none;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-qr-community {
+    padding-left: 0;
+    border-left: none;
+  }
+  .btn-lg {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .floating-back-to-top {
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+}
+/* ---- 表單錯誤、提示訊息、預約清單（取代 alert） ---- */
+.form-error {
+  color: #f87171;
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+
+.qb-error {
+  margin-top: 12px;
+}
+
+.modal-backdrop .modal-card {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-backdrop .modal-card .modal-submit {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  z-index: 1100;
+  background: #1e222b;
+  color: #f3f4f6;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  padding: 12px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  max-width: calc(100vw - 40px);
+}
+
+.booking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.booking-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #2d3340;
+}
+
+.booking-list .booking-meta {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.booking-list .booking-remove {
+  background: none;
+  border: 1px solid #2d3340;
+  color: #f87171;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.booking-list .booking-remove:hover {
+  border-color: #ef4444;
+}
+
+/* 鍵盤操作時的焦點外框 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+/* 彈窗內日期與時間組合欄位，並隱藏右側行事曆圖示 */
+.modal-backdrop .modal-card .modal-datetime {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-backdrop .modal-card .modal-datetime input[type="date"] {
+  flex: 1;
+  min-width: 0;
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.modal-backdrop .modal-card .modal-datetime select {
+  width: 110px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.modal-backdrop .modal-card .form-group input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+/* ---- 共用：航空公司風格日期與時間選擇彈窗（首頁與車種一覽共用） ---- */
+.dp-backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.dp-modal {
+  background: #1a1e27;
+  border: 1px solid #2d3340;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 740px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.dp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2d3340;
+}
+
+.dp-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.dp-summary-item {
+  flex: 1;
+  min-width: 180px;
+  background: #0f1115;
+  border: 1px solid #2d3340;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dp-summary-item.active {
+  border-color: #ef4444;
+}
+
+.dp-summary-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.dp-summary-item strong {
+  font-size: 0.95rem;
+  color: #f3f4f6;
+  display: flex;
+  gap: 8px;
+}
+
+.dp-summary-item .is-placeholder {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.dp-summary-arrow {
+  color: #9ca3af;
+  font-size: 1.1rem;
+}
+
+.dp-close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.dp-close:hover {
+  color: #ffffff;
+}
+
+.dp-cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 12px;
+}
+
+.dp-hint {
+  font-size: 0.82rem;
+  color: #9ca3af;
+}
+
+.dp-line-warning {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  color: #f87171;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.dp-line-warning:hover {
+  color: #fca5a5;
+}
+
+.dp-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #2d3340;
+  background: #0f1115;
+  color: #f3f4f6;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-nav-btn:hover:not(:disabled) {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.dp-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.dp-months {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.dp-month-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #f3f4f6;
+  margin-bottom: 10px;
+}
+
+.dp-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+.dp-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px 0;
+}
+
+.dp-day-empty {
+  height: 48px;
+}
+
+.dp-day {
+  position: relative;
+  height: 48px;
+  border: none;
+  background: transparent;
+  color: #f3f4f6;
+  font-size: 0.88rem;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 6px;
+  gap: 2px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dp-day:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.dp-day.is-disabled {
+  color: #4b5563;
+  cursor: not-allowed;
+}
+
+.dp-day-num {
+  line-height: 1.1;
+}
+
+.dp-day.is-start {
+  background: rgba(239, 68, 68, 0.22);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.dp-day.is-start.has-range,
+.dp-day.is-start.is-end {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.dp-day.is-start.has-range {
+  border-radius: 8px 0 0 8px;
+}
+
+.dp-day.is-start .dp-day-num,
+.dp-day.is-end .dp-day-num {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.dp-day.is-in-range {
+  background: rgba(239, 68, 68, 0.22);
+  border-radius: 0;
+}
+
+.dp-day.is-end.has-range {
+  background: rgba(239, 68, 68, 0.22);
+  border-radius: 0 8px 8px 0;
+}
+
+.dp-moto-icon {
+  color: #ef4444;
+  flex-shrink: 0;
+}
+
+.dp-day.is-start.is-end .dp-moto-icon {
+  color: #ffffff;
+}
+
+.dp-day.is-start::after,
+.dp-day.is-in-range::after,
+.dp-day.is-end.has-range::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #ef4444;
+}
+
+.dp-day.is-start:not(.has-range)::after {
+  border-radius: 0 0 8px 8px;
+}
+
+.dp-day.is-start.has-range::after {
+  border-radius: 0 0 0 8px;
+}
+
+.dp-day.is-end.has-range::after {
+  border-radius: 0 0 8px 0;
+}
+
+.dp-time-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #2d3340;
+}
+
+.dp-time-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dp-time-field label {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.dp-time-field select {
+  height: 40px;
+  padding: 0 12px;
+  background: #0f1115;
+  border: 1px solid #2d3340;
+  color: #f3f4f6;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.dp-time-field select:focus {
+  outline: none;
+  border-color: #ef4444;
+}
+
+.dp-time-field select.is-placeholder {
+  color: #6b7280;
+}
+
+.dp-time-field select.is-error {
+  border-color: #ef4444;
+}
+
+.dp-time-field select option {
+  color: #f3f4f6;
+  background: #141820;
+}
+
+.dp-time-field select option:disabled {
+  color: #6b7280;
+}
+
+.dp-time-error {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f87171;
+  text-align: left;
+}
+
+.dp-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.dp-confirm-btn {
+  min-width: 120px;
+}
+
+/* 一周內預約：官方 LINE 視窗 */
+.dp-line-backdrop {
+  z-index: 1250;
+}
+
+.line-warning-card {
+  max-width: 400px;
+  text-align: center;
+}
+
+.line-warning-title {
+  margin: 0 0 12px;
+  color: #f87171;
+  font-size: 1.25rem;
+}
+
+.line-warning-msg {
+  margin: 0 0 20px;
+  color: #f3f4f6;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.line-qr-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 auto 22px;
+}
+
+.line-qr-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  margin-bottom: 6px;
+}
+
+.line-qr-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 10px;
+  background-color: #6b7280;
+  border: 1px solid #4b5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f3f4f6;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.line-qr-placeholder:hover {
+  transform: translateY(-2px);
+  border-color: #ef4444;
+}
+
+@media (max-width: 680px) {
+  .dp-months {
+    grid-template-columns: 1fr;
+  }
+  .dp-time-bar {
+    grid-template-columns: 1fr;
+  }
+  .dp-summary-arrow {
+    display: none;
+  }
+}

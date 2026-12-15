@@ -1,0 +1,9 @@
+/* 帶入首頁快速預約條件的摘要框 */
+.qb-summary {
+  background: #0f1115;
+  border: 1px solid #2d3340;
+  border-radius: 8px;
+  padding: 16px;
+  line-height: 1.9;
+  color: #e5e7eb !important;
+}

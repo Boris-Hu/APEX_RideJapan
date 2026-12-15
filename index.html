@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>騋日本 | 日本重機出租平台</title>
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/index.css">
+  <meta name="description" content="騋日本 RideJapan：位於熊本的日本重機租賃服務，提供多款熱門車款日租、時租與完整保險。">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <site-header active="index.html"></site-header>
+
+    <!-- 首頁內容 -->
+    <main id="home">
+      <!-- 1. Hero 輪播圖 -->
+      <section class="hero" @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd" @keydown.left="prevSlide" @keydown.right="nextSlide">
+        <div class="hero-slides">
+          <transition :name="slideDirection">
+            <img
+              :key="currentSlide"
+              :src="heroSlides[currentSlide]"
+              :alt="'輪播圖 ' + (currentSlide + 1)"
+              class="hero-slide"
+              draggable="false"
+              @dragstart.prevent
+            >
+          </transition>
+        </div>
+
+        <div class="hero-overlay"></div>
+        
+
+        <div class="hero-content-wrapper">
+          <div class="container">
+            <div class="hero-content">
+              <span class="badge">日本追風x自由騎乘</span>
+              <h1>不是租車，而是<br><span class="text-accent">「以重機為本」</span>的日本生活</h1>
+              <div class="hero-btns">
+                <button class="btn btn-primary btn-lg" @click="scrollToFeatured">車款介紹</button>
+                <a href="steps.html" class="btn btn-secondary btn-lg">租車條款</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="hero-arrow prev" @click="prevSlide" aria-label="上一張">‹</button>
+        <button class="hero-arrow next" @click="nextSlide" aria-label="下一張">›</button>
+
+        <div class="hero-dots">
+          <button
+            v-for="(slide, index) in heroSlides"
+            :key="index"
+            class="hero-dot"
+            :class="{ active: currentSlide === index }"
+            @click="goToSlide(index)"
+            :aria-label="'切換至第 ' + (index + 1) + ' 張'"
+          ></button>
+        </div>
+      </section>
+
+      <!-- 2. 快速預約搜尋條（航空公司風格日期時間彈窗 + 廠牌選擇） -->
+      <section class="quick-booking-section">
+        <div class="container">
+          <form class="quick-booking-panel" @submit.prevent="handleQuickBooking">
+            <div class="quick-booking-bar">
+              <div class="qb-field">
+                <label>取車日期與時間</label>
+                <button
+                  type="button"
+                  class="qb-picker-trigger"
+                  :class="{ 'is-error': pickupFieldError }"
+                  @click="openDateModal('pickup')"
+                >
+                  <span class="qb-trigger-date" :class="{ 'is-placeholder': !quickSearch.pickupDate }">
+                    {{ quickSearch.pickupDate ? formatSlash(quickSearch.pickupDate) : datePlaceholder }}
+                  </span>
+                  <span class="qb-trigger-divider"></span>
+                  <span class="qb-trigger-time" :class="{ 'is-placeholder': !quickSearch.pickupTime }">
+                    {{ quickSearch.pickupTime || '08:00' }}
+                  </span>
+                </button>
+                <p v-if="pickupFieldError" class="qb-field-error" role="alert">{{ pickupFieldError }}</p>
+              </div>
+
+              <div class="qb-field">
+                <label>還車日期與時間</label>
+                <button
+                  type="button"
+                  class="qb-picker-trigger"
+                  :class="{ 'is-error': returnFieldError }"
+                  @click="openDateModal('return')"
+                >
+                  <span class="qb-trigger-date" :class="{ 'is-placeholder': !quickSearch.returnDate }">
+                    {{ quickSearch.returnDate ? formatSlash(quickSearch.returnDate) : datePlaceholder }}
+                  </span>
+                  <span class="qb-trigger-divider"></span>
+                  <span class="qb-trigger-time" :class="{ 'is-placeholder': !quickSearch.returnTime }">
+                    {{ quickSearch.returnTime || '12:00' }}
+                  </span>
+                </button>
+                <p v-if="returnFieldError" class="qb-field-error" role="alert">{{ returnFieldError }}</p>
+              </div>
+
+              <div class="qb-action">
+                <button type="submit" class="btn btn-primary qb-submit">
+                  <span>立即搜尋</span>
+                  <svg class="qb-arrow-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 9h9V5l7 7-7 7v-4H4V9z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3. 最新消息區塊 -->
+      <section id="home-news" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>最新消息</h2>
+            <p>掌握騋日本最新活動、新車入庫與騎乘公告</p>
+          </div>
+
+          <div class="news-list">
+            <a
+              v-for="item in latestNews"
+              :key="item.id"
+              :href="'news.html?id=' + item.id"
+              class="news-item"
+            >
+              <div class="news-meta">
+                <span class="news-date">{{ item.date }}</span>
+                <span class="news-tag">{{ item.tag }}</span>
+              </div>
+              <div class="news-title">{{ item.title }}</div>
+              <span class="news-arrow">→</span>
+            </a>
+          </div>
+
+          <div class="section-footer-action">
+            <a href="news.html" class="btn btn-outline">查看全部消息 →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 為什麼選擇騋日本 -->
+      <section class="section bg-dark-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2>為什麼選擇騋日本？</h2>
+            <p>專為重機愛好者打造的日本騎乘生態圈</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card" v-for="(item, index) in features" :key="index">
+              <div class="feature-icon">{{ item.icon }}</div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 車款介紹（無縫連續往左輪播）— 暫時註解隱藏，有需要時取消註解即可恢復顯示
+      <section id="featured-bikes" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>車款介紹</h2>
+            <p>展開您的自由騎乘之旅</p>
+          </div>
+        </div>
+
+        <div class="bike-marquee-wrapper">
+          <div class="bike-marquee-track" :class="{ paused: modalOpen }">
+            <div
+              class="bike-marquee-card"
+              v-for="(bike, idx) in carouselBikes"
+              :key="bike.id + '-' + idx"
+            >
+              <div class="bike-img-wrapper">
+                <div class="img-placeholder">車款圖片預留區 ({{ bike.name }})</div>
+              </div>
+              <div class="bike-info">
+                <h3>{{ bike.name }}</h3>
+
+                <div class="price-box">
+                  <div class="price-row">
+                    <span>年份</span>
+                    <strong>{{ bike.year }}</strong>
+                  </div>
+                  <div class="price-row">
+                    <span>排氣量</span>
+                    <strong>{{ bike.cc }}cc</strong>
+                  </div>
+                  <div class="price-row">
+                    <span>等級</span>
+                    <strong>{{ bike.grade }}</strong>
+                  </div>
+                  <div class="price-row">
+                    <span>基本費用</span>
+                    <strong>¥{{ bike.baseFee.toLocaleString() }}</strong>
+                  </div>
+                </div>
+
+                <a href="fleet.html" class="btn btn-primary btn-block">
+                  立即預約
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="section-footer-action">
+            <a href="fleet.html" class="btn btn-outline btn-lg">查看全部車款 →</a>
+          </div>
+        </div>
+      </section>
+      -->
+
+      <!-- 6. 路線分享 -->
+      <section id="home-routes" class="section bg-dark-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2>路線分享</h2>
+            <p>推薦自駕路線，重機聖地巡禮</p>
+          </div>
+
+          <div class="routes-grid">
+            <div class="route-card" v-for="route in routes" :key="route.id">
+              <div class="route-img-wrapper">
+                <div class="img-placeholder route-placeholder">路線圖片預留區 ({{ route.region }})</div>
+              </div>
+              <div class="route-info">
+                <h3>{{ route.title }}</h3>
+                <div class="route-badges">
+                  <span class="route-badge primary">里程：{{ route.distance }}</span>
+                  <span class="route-badge">難度：{{ route.difficulty }}</span>
+                </div>
+                <p class="route-spots">{{ route.spots }}</p>
+                <a href="#" class="route-link" @click.prevent="openInfoAlert(route.title + ' 路線攻略')">
+                  查看路線攻略 →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 航空公司風格：日期與時間選擇彈窗 -->
+    <div
+      class="modal-backdrop dp-backdrop"
+      v-if="showDateModal"
+      @click.self="closeDateModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="選擇取車與還車日期時間"
+    >
+      <div class="dp-modal">
+        <div class="dp-header">
+          <div class="dp-summary">
+            <div class="dp-summary-item" :class="{ active: !isPickupComplete }">
+              <span class="dp-summary-label">取車日期與時間</span>
+              <strong>
+                <span :class="{ 'is-placeholder': !draft.pickupDate }">{{ draft.pickupDate ? formatSlash(draft.pickupDate) : '請選擇日期' }}</span>
+                <span class="dp-summary-time" :class="{ 'is-placeholder': !draft.pickupTime }">{{ draft.pickupTime || '08:00' }}</span>
+              </strong>
+            </div>
+            <span class="dp-summary-arrow">→</span>
+            <div class="dp-summary-item" :class="{ active: isPickupComplete && !isReturnComplete }">
+              <span class="dp-summary-label">還車日期與時間</span>
+              <strong>
+                <span :class="{ 'is-placeholder': !draft.returnDate }">{{ draft.returnDate ? formatSlash(draft.returnDate) : '請選擇日期' }}</span>
+                <span class="dp-summary-time" :class="{ 'is-placeholder': !draft.returnTime }">{{ draft.returnTime || '12:00' }}</span>
+              </strong>
+            </div>
+          </div>
+          <button type="button" class="dp-close" @click="closeDateModal" aria-label="關閉">✕</button>
+        </div>
+
+        <div class="dp-cal-nav">
+          <button type="button" class="dp-nav-btn" @click="shiftMonth(-1)" :disabled="!canPrevMonth" aria-label="上個月">‹</button>
+          <button
+            v-if="isDraftWithinOneWeek"
+            type="button"
+            class="dp-line-warning"
+            @click="openLineModal"
+            role="alert"
+          >一周內請洽官方LINE</button>
+          <span v-else class="dp-hint">請點選取車與還車日期（最低租期 4 小時）</span>
+          <button type="button" class="dp-nav-btn" @click="shiftMonth(1)" aria-label="下個月">›</button>
+        </div>
+
+        <div class="dp-months">
+          <div class="dp-month" v-for="month in visibleMonths" :key="month.key">
+            <div class="dp-month-title">{{ month.title }}</div>
+            <div class="dp-weekdays">
+              <span v-for="w in weekdays" :key="w">{{ w }}</span>
+            </div>
+            <div class="dp-days">
+              <template v-for="(cell, idx) in month.cells" :key="month.key + '-' + idx">
+                <span v-if="!cell" class="dp-day-empty"></span>
+                <button
+                  v-else
+                  type="button"
+                  class="dp-day"
+                  :class="{
+                    'is-disabled': cell.disabled,
+                    'is-start': cell.iso === draft.pickupDate,
+                    'is-end': cell.iso === draft.returnDate,
+                    'is-in-range': isInRange(cell.iso),
+                    'has-range': hasMultiDayRange
+                  }"
+                  :disabled="cell.disabled"
+                  @click="selectCalDate(cell.iso)"
+                >
+                  <span class="dp-day-num">{{ cell.day }}</span>
+                  <svg
+                    v-if="(cell.iso === draft.pickupDate && !draft.returnDate) || cell.iso === draft.returnDate"
+                    class="dp-moto-icon"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="5.5" cy="17.5" r="3"/>
+                    <circle cx="18.5" cy="17.5" r="3"/>
+                    <path d="M8.5 17.5h4.5l3-6h-5l-2 3"/>
+                    <path d="M14 8h3l1.5 3.5"/>
+                    <path d="M6 12h4"/>
+                  </svg>
+                </button>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <div class="dp-time-bar">
+          <div class="dp-time-field">
+            <label for="dp-pickup-time">取車時間</label>
+            <select
+              id="dp-pickup-time"
+              :class="{ 'is-placeholder': !draft.pickupTime, 'is-error': pickupTimeError }"
+              v-model="draft.pickupTime"
+              @change="onDraftPickupTimeChange"
+            >
+              <option value="" disabled hidden>08:00</option>
+              <option v-for="t in businessHours" :key="'dp-p-' + t" :value="t">{{ t }}</option>
+            </select>
+            <p v-if="pickupTimeError" class="dp-time-error" role="alert">{{ pickupTimeError }}</p>
+          </div>
+          <div class="dp-time-field">
+            <label for="dp-return-time">還車時間</label>
+            <select
+              id="dp-return-time"
+              :class="{ 'is-placeholder': !draft.returnTime, 'is-error': returnTimeError }"
+              v-model="draft.returnTime"
+              @change="onDraftReturnTimeChange"
+            >
+              <option value="" disabled hidden>12:00</option>
+              <option
+                v-for="t in businessHours"
+                :key="'dp-r-' + t"
+                :value="t"
+                :disabled="isReturnTimeDisabled(t)"
+              >{{ t }}</option>
+            </select>
+            <p v-if="returnTimeError" class="dp-time-error" role="alert">{{ returnTimeError }}</p>
+          </div>
+        </div>
+
+        <div class="dp-footer">
+          <button type="button" class="btn btn-primary dp-confirm-btn" @click="confirmDateModal">確認</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 一周內預約：官方 LINE 視窗（點選警告超連結彈出） -->
+    <div
+      class="modal-backdrop dp-line-backdrop"
+      v-if="showLineModal"
+      @click.self="closeLineModal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-label="官方LINE聯繫"
+    >
+      <div class="modal-card line-warning-card">
+        <button type="button" class="modal-close" @click="closeLineModal" aria-label="關閉">✕</button>
+        <h2 class="line-warning-title">提醒</h2>
+        <p class="line-warning-msg">一周內預約請洽官方LINE!</p>
+        <div class="line-qr-wrap">
+          <div class="line-qr-label">官方LINE</div>
+          <a
+            href="https://line.me/R/ti/p/@ridejapan_demo"
+            target="_blank"
+            rel="noopener"
+            class="line-qr-placeholder"
+            aria-label="官方LINE"
+          >
+            <span>圖片稍後補上</span>
+          </a>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" @click="closeLineModal">我知道了</button>
+      </div>
+    </div>
+
+    <site-footer></site-footer>
+    <site-overlays></site-overlays>
+
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>租借服務 | 騋日本 RideJapan</title>
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/steps.css">
+  <meta name="description" content="騋日本 RideJapan：位於熊本的日本重機租賃服務，提供多款熱門車款日租、時租與完整保險。">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <site-header active="steps.html"></site-header>
+
+    <!-- 租借服務內容 -->
+    <main>
+      <section id="steps" class="section bg-dark-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2>簡單四步驟，開啟日本重機之旅</h2>
+            <p>從註冊到取車，只要四個步驟</p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card" v-for="step in steps" :key="step.num">
+              <div class="step-num">0{{ step.num }}</div>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+    <site-overlays></site-overlays>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/steps.js"></script>
+</body>
+</html>

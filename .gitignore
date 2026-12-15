@@ -1,0 +1,8 @@
+# 內部資訊與本地筆記（不推上公開儲存庫）
+重要資訊.txt
+NODE安裝筆記.txt
+
+# 系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+desktop.ini
